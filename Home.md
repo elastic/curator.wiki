@@ -10,7 +10,7 @@
 * [[Disable-Bloom-Filter-Cache]]
 * [[Optimize]]
 * [[Routing-Allocation]] (Shard and Index-level routing)
-* [[Curation-Styles]]
+* [[Curation-Style]]
 * [[Order-of-Operations]]
 * [[Combined-Arguments]]
 
