@@ -1,13 +1,20 @@
-Welcome to the curator wiki!
+# Welcome to the Elasticsearch Curator Wiki!
 
-* [[All-in-one-documentation]]
+## [[All-in-one-documentation]]
 
-## Configuration Flags and Settings
+## Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
 * [[Delete]]
+* [[Close]]
+* [[Disable-Bloom-Filter-Cache]]
+* [[Optimize]]
+* [[Routing-Allocation]] (Shard and Index-level routing)
+* [[Curation-Styles]]
+* [[Order-of-Operations]]
+* [[Combined-Arguments]]
 
 
 ## FAQs
 
-[[FAQ]]
+* [[FAQ]]
