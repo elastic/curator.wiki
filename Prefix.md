@@ -11,4 +11,4 @@ In order to restrict behavior to only certain indices, curator expects each inde
 
 Delete indices older than 7 days with prefix `.marvel-`:
 
-    `curator --host my-elasticsearch --delete 7 --prefix .marvel-`
+    curator --host my-elasticsearch --delete 7 --prefix .marvel-
