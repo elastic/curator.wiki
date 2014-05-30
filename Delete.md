@@ -9,6 +9,6 @@ This is the original use-case for curator: Pruning indices older than a given nu
 * `-d` or `--delete` Number of days to keep (i.e., prune indices older than this number)
 
 ## Example
-Delete indices older than 30 days:
+Delete Logstash indices older than 30 days:
 
     curator --delete 30
