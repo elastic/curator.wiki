@@ -1,6 +1,6 @@
 Welcome to the curator wiki!
 
-[[All-in-one]]
+[[All-in-one-documentation]]
 [[Delete]]
 [[Prefix]]
 [[Host]]
