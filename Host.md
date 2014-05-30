@@ -1,0 +1,16 @@
+# Host (and port)
+
+## Summary
+
+By default, curator will connect to `localhost` on port `9200`.  You can override these settings with the `--host` and `--port` flags.
+
+## Flags
+
+* `--host` IP address or resolvable host name or FQDN of Elasticsearch instance. Default: `localhost`
+* `--port` Port that `--host` is listening on.  Default: `9200`
+
+## Example
+
+Delete Logstash indices older than 30 days on host `es.example.org` on port `12345`:
+
+    curator --host es.example.org --port 12345 --delete 30
