@@ -1,4 +1,4 @@
-# Welcome to the Elasticsearch Curator Wiki!
+# Curator Documentation
 
 ## [[All-in-one-documentation]]
 
