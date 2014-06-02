@@ -6,6 +6,7 @@
 * [[Order of Operations]]
 * [[Combined Arguments]]
 * [[FAQ]]
+
 ## Common Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
@@ -17,6 +18,7 @@
 * [[Curation Style]]
 * [[Order of Operations]]
 * [[Combined Arguments]]
+
 ## Less common flags and settings
 * [[Help]]
 * [[Port]] (See [[Host]]).
