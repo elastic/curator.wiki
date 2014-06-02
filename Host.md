@@ -6,7 +6,7 @@ By default, curator will connect to `localhost` on port `9200`.  You can overrid
 
 ## Flags
 
-* `--host` IP address or resolvable host name or FQDN of Elasticsearch instance. Default: `localhost`.  **Note:** `-h` is reserved for [[help] output.  You must use `--host` to properly point to an Elasticsearch host.
+* `--host` IP address or resolvable host name or FQDN of Elasticsearch instance. Default: `localhost`.  **Note:** `-h` is reserved for [[help]] output.  You must use `--host` to properly point to an Elasticsearch host.
 * `--port` Port that `--host` is listening on.  Default: `9200`
 
 ## Example
