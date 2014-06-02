@@ -1,4 +1,4 @@
-# Order of operations.
+# Order of operations
 
 ## Summary
 There is a specific order of operations.  The reasoning being, why [[disable bloom filter cache]] or [[close]] an index I'm about to delete anyway?  I should [[delete]] first, then perform those operations on remaining indices.  Likewise, in some cases you'd want to [[optimize]] an index before re-routing it (though perhaps not in others).  
