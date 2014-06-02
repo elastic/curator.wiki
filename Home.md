@@ -1,18 +1,18 @@
 # Curator Documentation
 
-## [[All-in-one-documentation]]
+## [[All-in-one documentation]]
 
 ## Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
 * [[Delete]]
 * [[Close]]
-* [[Disable-Bloom-Filter-Cache]]
+* [[Disable Bloom Filter Cache]]
 * [[Optimize]]
-* [[Routing-Allocation]] (Shard and Index-level routing)
-* [[Curation-Style]]
-* [[Order-of-Operations]]
-* [[Combined-Arguments]]
+* [[Routing Allocation]] (Shard and Index-level routing)
+* [[Curation Style]]
+* [[Order of Operations]]
+* [[Combined Arguments]]
 
 
 ## FAQs
