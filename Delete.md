@@ -31,7 +31,7 @@ These are only a few of the caveats.  This is still a valid use-case, especially
 
 ### Flags
 
-* `-C` or `--curation-style` The [[curation-style]] used for this operation must be `space`. Default: `time`.
+* `-C` or `--curation-style` The [[curation style]] used for this operation must be `space`. Default: `time`.
 * `-g` or `--disk-space` Amount of disk space to keep in gigabytes.
 
 ### Example
