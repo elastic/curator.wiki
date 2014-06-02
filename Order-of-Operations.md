@@ -12,5 +12,5 @@ This is the order of operations:
    1. [[Disable bloom filter cache]]
    1. [[Optimize]]
    1. [[Routing allocation]] (`--require`)
-   1. Delete snapshot
-   1. Create snapshot
+   1. Delete snapshot (pending in v1.1.0)
+   1. Create snapshot (pending in v1.1.0)
