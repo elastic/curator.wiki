@@ -1,7 +1,7 @@
 # Curator Documentation
 
 ## [[All-in-One documentation]]
-
+## [[Installation]]
 ## Common Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
