@@ -2,7 +2,7 @@
 
 ## [[All-in-One documentation]]
 
-## Operations, Flags and Settings
+## Common Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
 * [[Delete]]
@@ -13,8 +13,18 @@
 * [[Curation Style]]
 * [[Order of Operations]]
 * [[Combined Arguments]]
-* [[Separator]]
 
+## Less common flags and settings
+* [[Help]]
+* [[Separator]]
+* [[Dry Run]] (execute, but make no changes)
+* [[Show Indices]]
+* [[URL Prefix]]
+* [[SSL]]
+* [[Version]]
+* [[Logfile]]
+* [[Loglevel]]
+* [[Debug]]
 
 ## FAQs
 
