@@ -1,8 +1,7 @@
 # Curator Documentation
-
 ## [[All-in-One documentation]]
-## [[Installation]]
 ## Usage
+### [[Installation]]
 ### [[Examples]]
 ### [[Order of Operations]]
 ### [[Combined Arguments]]
