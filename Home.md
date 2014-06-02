@@ -16,6 +16,7 @@
 
 ## Less common flags and settings
 * [[Help]]
+* [[Port]] (See [[Host]]).
 * [[Separator]]
 * [[Dry Run]] (execute, but make no changes)
 * [[Show Indices]]
