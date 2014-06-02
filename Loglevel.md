@@ -1,0 +1,13 @@
+# Loglevel
+
+## Summary
+Set the minimum acceptable log severity to display.  Default: `INFO`
+
+## Flags
+* `-l` or `--logfile` Target file for log output. Default: `STDOUT` See [[Logfile]].
+* `--loglevel` The minimum severity level to log.  Default: `INFO`
+
+## Example
+Delete Logstash indices older than 30 days, send only `WARN` or higher log severity output to `/tmp/curator.log`:
+
+    curator --delete 30 --logfile /tmp/curator.log --loglevel WARN
