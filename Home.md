@@ -1,10 +1,11 @@
 # Curator Documentation
 ## [[All-in-One documentation]]
 ## Usage
-### [[Installation]]
-### [[Examples]]
-### [[Order of Operations]]
-### [[Combined Arguments]]
+* [[Installation]]
+* [[Examples]]
+* [[Order of Operations]]
+* [[Combined Arguments]]
+* [[FAQ]]
 ## Common Operations, Flags and Settings
 * [[Host]]
 * [[Prefix]]
@@ -16,7 +17,6 @@
 * [[Curation Style]]
 * [[Order of Operations]]
 * [[Combined Arguments]]
-
 ## Less common flags and settings
 * [[Help]]
 * [[Port]] (See [[Host]]).
@@ -29,7 +29,3 @@
 * [[Logfile]]
 * [[Loglevel]]
 * [[Debug]]
-
-## FAQs
-
-* [[FAQ]]
