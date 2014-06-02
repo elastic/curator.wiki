@@ -13,6 +13,7 @@
 * [[Curation Style]]
 * [[Order of Operations]]
 * [[Combined Arguments]]
+* [[Separator]]
 
 
 ## FAQs
