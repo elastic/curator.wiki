@@ -1,6 +1,6 @@
 # Curator Documentation
 
-## [[All-in-one documentation]]
+## [[All-in-One documentation]]
 
 ## Operations, Flags and Settings
 * [[Host]]
