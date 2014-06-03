@@ -5,6 +5,7 @@
 * [[Examples]]
 * [[Order of Operations]]
 * [[Combined Arguments]]
+* [[Logstash]]
 * [[FAQ]]
 
 ## Common Operations, Flags and Settings
