@@ -26,11 +26,9 @@ The default values for the following are:
     --host localhost
     --port 9200
     -t (or --timeout) 30
-    -C (or --curation-style) time
     -T (or --time-unit) days
     -p (or --prefix) logstash-
     -s (or --separator) .
-    --max_num_segments 2
 
 If your values match these you do not need to include them.  The value of `prefix` should be everything before the date string, i.e. `--prefix .marvel-` would match index `.marvel-2014.05.27`, and all other indices beginning with `.marvel-` (don't forget the trailing hyphen!).
 
@@ -40,25 +38,28 @@ If your values match these you do not need to include them.  The value of `prefi
 
 Delete indices older than 30 days:
 
-    curator --host my-elasticsearch --delete 30
-    
-You can also use `-d` in place of `--delete`
+    curator delete --older-than 30
+
+Delete by space.  Keep 1024GB (1TB) of data in elasticsearch:
+
+    curator delete --disk-space 1024
+
+Note that when using size to determine which indices to keep, having closed
+indices will cause inaccuracies since they cannot be added to the overall size.
+This is only an issue if you have closed some indices that are not your oldest
+ones.
 
 #### Close indices
 
 Close indices older than 14 days:
 
-    curator --host my-elasticsearch --close 14
-
-You can also use `-c` in place of `--close`
+    curator close --older-than 14
 
 #### Disable bloom filter for indices
 
 Disable bloom filter for indices older than 1:
 
-    curator --host my-elasticsearch --bloom 1
-
-You can also use `-b` in place of `--bloom`
+    curator bloom --older-than 1
 
 #### Optimize (Lucene forceMerge) indices
 
@@ -66,44 +67,43 @@ You can also use `-b` in place of `--bloom`
 
 Optimize (Lucene forceMerge) indices older than 2 days to 2 segments per shard (the default is 2):
 
-    curator --host my-elasticsearch --timeout 7200 --optimize 2
+    curator optimize --older-than 2
 
 Optimize (Lucene forceMerge) indices older than 2 days to 1 segment per shard:
 
-	curator --host my-elasticsearch --timeout 7200 --optimize 2 --max_num_segments 1
+	curator optimize --older-than 2 --max_num_segments 1
 	
-You can also use `-t` in place of `--timeout`, and `-o` in place of `--optimize`
-
-Please note that `--timeout 7200` is specified in each case.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
-
-#### Delete by space
-
-Keep 1024GB (1TB) of data in elasticsearch:
-
-    curator --host my-elasticsearch --curation-style space --disk-space 1024
-
-You can also use `-C` in place of `--curation-style`, and `-g` in place of `--disk-space`.
-
-Note that when using size to determine which indices to keep, having closed
-indices will cause inaccuracies since they cannot be added to the overall size.
-This is only an issue if you have closed some indices that are not your oldest
-ones.
+Please note that `--timeout` is no longer required, as in versions older than 1.1.0.  A default of 6 hours (21600 seconds) will be applied for `optimize` and `snapshot`.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
 
 #### Shard/index allocation
 
 You can use curator to apply routing tags to your indices.  This is useful for migrating stale indices from your heavy-duty indexing boxes to slower-hardware search boxes.  Read more [here](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-cluster.html#allocation-filtering) about the `index.routing.allocation.require.*` settings.  In order for the index-level settings to work, you must also have corresponding node-level settings.
 
-Apply setting `index.routing.allocation.tag=done_indexing` to indices older than 2 days:
+Apply setting `index.routing.allocation.require.tag=done_indexing` to indices older than 2 days:
 
-	curator --host my-elasticsearch --require 2 --require_rule tag=done_indexing
-	
-You can also use `-r` in place of `--require`
+	curator allocation --older-than 2 --rule tag=done_indexing
 
-#### Display indices matching prefix
+#### Snapshots
+
+You can use curator to capture snapshots to a pre-defined repository.  To create a repository you can [use the API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-snapshots.html#_repositories), or the `es_repo_mgr` script (included with curator 1.1.0).  There are other tools available.
+
+One snapshot will be created per index, and it will take its name from the index, e.g. an index named `logstash-2014.06.10` will yield a snapshot named `logstash-2014.06.10`.  The only index in each snapshot will be that matching index.  This means if you are trying to snapshot multiple indices, it will loop through them one at a time, and it could take a while.  **You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
+
+Snapshot indices older than 20 days to REPOSITORY_NAME:
+
+	curator snapshot --older-than 20 --repository REPOSITORY_NAME     
+
+Please note that `--timeout` is no longer required, as in versions older than 1.1.0.  A default of 6 hours (21600 seconds) will be applied for `optimize` and `snapshot`.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
+
+#### Display indices and snapshots matching prefix
 
 Display a list of all indices matching `PREFIX` (`logstash-` by default):
 
-	curator --host my-elasticsearch --show-indices
+	curator show --show-indices
+
+Display a list of all snapshots in REPOSITORY_NAME matching `PREFIX` (`logstash-` by default):
+
+	curator show --show-snapshots --repository REPOSITORY_NAME
 
 ####  Other common flags
 
@@ -114,47 +114,9 @@ Display a list of all indices matching `PREFIX` (`logstash-` by default):
 
 ### Argument combining
 
-#### Curaton styles
+Argument combining is no longer available in curator version 1.1.0.  However, command-line chaining is still available where your shell allows it.
 
-You cannot mix curation styles within the same command-line.  If you need to both optimize and delete by space, please use separate command lines, e.g.
-
-    curator --host my-elasticsearch --curation-style space --disk-space 1024
-    curator --host my-elasticsearch [--curation-style time] --optimize 1
-
-#### Order of operations.
-
-There is a specific order of operations.  The reasoning being, why disable bloom filters or close an index I'm about to delete anyway?  I should delete first, then perform those operations on remaining indices.  Likewise, in some cases you'd want to optimize an index before re-routing it (though perhaps not in others).  
-
-This is the order of operations:
-
-   0. Show indices [exit immediately after showing]
-   1. Delete (by space)
-   1. Delete
-   1. Close
-   1. Disable bloom filter
-   1. Optimize
-   1. Required routing (`--require`)
-
-
-#### Example of combined arguments
-As a result, I can combine some operations into a single command-line:
-
-	curator --host my-elasticsearch --timeout 3600 -c 5 -b 1 -o 1 -d 6 -l /usr/local/var/log/curator.log
-
-This line will close all indices older than 5 days, disable bloom filter caches for indices older than 1 day, optimize indices older than 1 day, and delete indices older than 6 days.  However, it will process them in the order of operations described above, i.e. delete, close, disable bloom filters, then optimize.
-
-## Errata
-
-### Mutually exclusive arguments
-
-If you need to perform operations based on differing `--curation-style`s, please use separate command lines, e.g.
-
-    curator --host my-elasticsearch --curation-style space --disk-space 1024
-    curator --host my-elasticsearch [--curation-style time] --optimize 1
-    
-### Timeouts
-With some operations (e.g. `--optimize`) the default behavior is to wait until the operation is complete before proceeding with the next step.  Since these operations can take quite a long time it is advisable to set `--timeout` to a high value (e.g. a minimum of `3600` [1 hour] for optimize operations).
-
+	curator delete --older-than 30 ; curator bloom --older-than 1 ; curator close --older-than 20
 
 ## Contributing
 
