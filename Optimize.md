@@ -7,20 +7,36 @@ Optimize is a bit of a misnomer. It is in actuality a Lucene forceMerge operatio
 Curator counts the number of segments per shard before performing an optimize call.  If the count is at or below the threshold (default is 2 segments per shard) it will skip optimizing that index.  In this manner, indices are not optimized repeatedly.
 
 ### A word about timeouts
-With some operations (e.g. `--optimize`) the default behavior is to wait until the operation is complete before proceeding with the next step. Since these operations can take quite a long time it is advisable to set `--timeout` to a high value (e.g. a minimum of 3600 [1 hour] for optimize operations).
+With some commands (e.g. `optimize`) the default behavior is to wait until the operation is complete before proceeding with the next step. Since these operations can take quite a long time it is advisable to set `--timeout` to a high value.  If one is not set, a default of 6 hours (21600 seconds) will be applied.
 
 ## Flags
+```
+$ curator/curator.py optimize --help
+usage: curator.py optimize [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+                           --older-than OLDER_THAN
+                           [--max_num_segments MAX_NUM_SEGMENTS]
 
-* `-t` or `--timeout` Recommend no less than 3600 for optimize operations.  Default is 30 [seconds].
-* `-o` or `--optimize` Optimize indices older than specified number of days. 
-* `--max_num_segments` The threshold number of segments *per shard* to optimize to.  Default is 2.
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PREFIX, --prefix PREFIX
+                        Prefix for the indices. Indices that do not have this
+                        prefix are skipped. Default: logstash-
+  -s SEPARATOR, --separator SEPARATOR
+                        TIME_UNIT separator. Default: .
+  -T TIME_UNIT, --time-unit TIME_UNIT
+                        Unit of time to reckon by: [days, hours] Default: days
+  --older-than OLDER_THAN
+                        Optimize indices older than n TIME_UNITs
+  --max_num_segments MAX_NUM_SEGMENTS
+                        Optimize segment count to n segments per shard.
+```
 
 ## Examples
 
 Optimize Logstash indices older than 2 days to 2 segments per shard (the default):
 
-    curator --timeout 7200 --optimize 2
+    curator optimize --older-than 2
 
 Optimize Logstash indices older than 2 days to 1 segment per shard:
 
-    curator --timeout 7200 --optimize 2 --max_num_segments 1
+    curator optimize --older-than 2 --max_num_segments 1
