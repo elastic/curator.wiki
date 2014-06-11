@@ -93,15 +93,15 @@ Snapshot indices older than 20 days to REPOSITORY_NAME:
 
 	curator snapshot --older-than 20 --repository REPOSITORY_NAME     
 
-Please note that `--timeout` is no longer required, as in versions older than 1.1.0.  A default of 6 hours (21600 seconds) will be applied for `optimize` and `snapshot`.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
+A default of 6 hours (21600 seconds) will be applied for `optimize` and `snapshot`.  Since a snapshot can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
 
 #### Display indices and snapshots matching prefix
 
-Display a list of all indices matching `PREFIX` (`logstash-` by default):
+Display a list of all indices matching [[prefix]] (`logstash-` by default):
 
 	curator show --show-indices
 
-Display a list of all snapshots in REPOSITORY_NAME matching `PREFIX` (`logstash-` by default):
+Display a list of all snapshots in REPOSITORY_NAME matching [[prefix]] (`logstash-` by default):
 
 	curator show --show-snapshots --repository REPOSITORY_NAME
 
