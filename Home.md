@@ -7,16 +7,15 @@
 * [[Logstash]]
 * [[FAQ]]
 
-## Common Operations, Flags and Settings
-* [[Host]]
-* [[Prefix]]
-* [[Delete]]
-* [[Close]]
-* [[Disable Bloom Filter Cache]]
-* [[Optimize]]
-* [[Routing Allocation]] (Shard and Index-level routing)
-* [[Snapshot]] Capture per-index snapshots
-* [[Combined Arguments]]
+## Commands
+* `alias` [[Alias]] (and unalias)
+* `allocation` [[Routing Allocation]] (Shard and Index-level routing)
+* `bloom` [[Disable Bloom Filter Cache]]
+* `close` [[Close]] indices
+* `delete` [[Delete]] indices
+* `optimize` [[Optimize]] indices
+* `show` [[Show]] indices and snapshots
+* `snapshot` [[Snapshot]]
 
 ## Less common flags and settings
 * [[Help]]
@@ -30,3 +29,6 @@
 * [[Logfile]]
 * [[Loglevel]]
 * [[Debug]]
+
+## Errata
+* [[Combined Arguments]]
