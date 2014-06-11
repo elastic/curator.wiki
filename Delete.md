@@ -10,7 +10,7 @@ This is the original use-case for curator: Pruning indices older than a given nu
 
 ```
 $ curator delete --help
-usage: curator.py delete [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+usage: curator delete [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
                          [--exclude-pattern EXCLUDE_PATTERN]
                          [--older-than OLDER_THAN | --disk-space DISK_SPACE]
 
