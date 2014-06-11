@@ -7,8 +7,10 @@ In order to restrict behavior to only certain indices, curator expects each inde
 
 * `-p` or `--prefix` Prefix that indices must match.  Default: `logstash-`.
 
+This flag will appear in the `--help` output of related commands.  This flag **must** appear _after_ the [[command]].
+
 ## Example
 
 Delete indices older than 7 days with prefix `.marvel-`:
 
-    curator --host my-elasticsearch --delete 7 --prefix .marvel-
+    curator delete --older-than 7 --prefix .marvel-
