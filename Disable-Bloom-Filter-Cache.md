@@ -12,7 +12,7 @@ This setting is especially relevant to Logstash and Marvel use-cases.  The `bloo
 
 ```
 $ curator bloom --help
-usage: curator.py bloom [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+usage: curator bloom [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
                         --older-than OLDER_THAN
                         [--exclude-pattern EXCLUDE_PATTERN]
 
