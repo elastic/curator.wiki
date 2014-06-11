@@ -4,25 +4,23 @@
 
 Delete indices older than 30 days:
 
-    curator --host my-elasticsearch --delete 30
-    
-You can also use `-d` in place of `--delete`
+    curator delete --older-than 30
+
+Keep 1024GB (1TB) of data in elasticsearch:
+
+    curator delete --disk-space 1024
 
 ## [[Close]] indices
 
 Close indices older than 14 days:
 
-    curator --host my-elasticsearch --close 14
-
-You can also use `-c` in place of `--close`
+    curator close --older-than 14
 
 ## [[Disable bloom filter cache]] for indices
 
-Disable bloom filter for indices older than 1:
+Disable bloom filter for indices older than 1 day:
 
-    curator --host my-elasticsearch --bloom 1
-
-You can also use `-b` in place of `--bloom`
+    curator bloom --older-than 1
 
 ## [[Optimize]] (Lucene forceMerge) indices
 
@@ -30,41 +28,31 @@ You can also use `-b` in place of `--bloom`
 
 Optimize (Lucene forceMerge) indices older than 2 days to 2 segments per shard (the default is 2):
 
-    curator --host my-elasticsearch --timeout 7200 --optimize 2
+    curator optimize --older-than 2
 
 Optimize (Lucene forceMerge) indices older than 2 days to 1 segment per shard:
 
-	curator --host my-elasticsearch --timeout 7200 --optimize 2 --max_num_segments 1
-	
-You can also use `-t` in place of `--timeout`, and `-o` in place of `--optimize`
-
-Please note that `--timeout 7200` is specified in each case.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
-
-## [[Delete]] by space
-
-Keep 1024GB (1TB) of data in elasticsearch:
-
-    curator --host my-elasticsearch --curation-style space --disk-space 1024
-
-You can also use `-C` in place of `--curation-style`, and `-g` in place of `--disk-space`.
-
-Note that when using size to determine which indices to keep, having closed
-indices will cause inaccuracies since they cannot be added to the overall size.
-This is only an issue if you have closed some indices that are not your oldest
-ones.
+	curator optimize --older-than 2 --max_num_segments 1
 
 ## Index [[Routing Allocation]]
 
 You can use curator to apply routing tags to your indices.  This is useful for migrating stale indices from your heavy-duty indexing boxes to slower-hardware search boxes.  Read more [here](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-cluster.html#allocation-filtering) about the `index.routing.allocation.require.*` settings.  In order for the index-level settings to work, you must also have corresponding node-level settings.
 
-Apply setting `index.routing.allocation.tag=done_indexing` to indices older than 2 days:
+Apply setting `index.routing.allocation.require.tag=done_indexing` to indices older than 2 days:
 
-	curator --host my-elasticsearch --require 2 --require_rule tag=done_indexing
-	
-You can also use `-r` in place of `--require`
+	curator allocation --older-than 2 --rule tag=done_indexing
 
-## [[Show indices]] matching prefix
+## Index [[Snapshot]]
+Capture a snapshot of each index older than 20 days into repository REPOSITORY_NAME:
+
+     curator snapshot --older-than 20 --repository REPOSITORY_NAME
+
+## [[Show]] Indices or Snapshots matching prefix
 
 Display a list of all indices matching [[prefix]] (`logstash-` by default):
 
-	curator --host my-elasticsearch --show-indices
+	curator show --show-indices
+
+Display a list of all snapshots matching [[prefix]] (`logstash-` by default) in repository REPOSITORY_NAME:
+
+	curator show --show-snapshots --repository REPOSITORY_NAME
