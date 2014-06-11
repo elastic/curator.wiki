@@ -10,7 +10,7 @@ Sometimes it makes sense to close an index so as to reduce cluster overhead, but
 
 ```
 $ curator close --help
-usage: curator.py close [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+usage: curator close [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
                         --older-than OLDER_THAN
                         [--exclude-pattern EXCLUDE_PATTERN]
 
