@@ -5,7 +5,7 @@ This [[command]] allows you to capture snapshots of indices into a pre-made repo
 
 One snapshot will be created per index, and it will take its name from the index, e.g. an index named `logstash-2014.06.10` will yield a snapshot named `logstash-2014.06.10`.  The only index in each snapshot will be that matching index.  This means if you are trying to snapshot multiple indices, it will loop through them one at a time, and it could take a while.  **You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
 
-In some cases (notably when uploading Elasticsearch Marvel indices so others can see your performance data) it may be desirable to capture the most recent indices, rather than those older than a given number of days.  This can be done with the `--most-recent` flag.
+In some cases (notably when uploading [Elasticsearch Marvel](http://www.elasticsearch.org/overview/marvel/) indices so others can see your performance data) it may be desirable to capture the most recent indices, rather than those older than a given number of days.  This can be done with the `--most-recent` flag.
 
 Snapshots can also be deleted from the repository with the `--delete-older-than` flag.
 
