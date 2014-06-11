@@ -4,14 +4,34 @@
 From the [Elasticsearch Open/Close API documentation](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/indices-open-close.html)
 > The open and close index APIs allow to close an index, and later on re-open it. A closed index has almost no overhead on the cluster (except for maintaining its metadata & the disk space it consumes), and is blocked for read/write operations. A closed index can be opened which will then go through the normal recovery process.
 
-Sometimes it makes sense to close an index so as to reduce cluster overhead, but meet data retention requirements.  The `--close` option makes it possible to do in a scripted way.
+Sometimes it makes sense to close an index so as to reduce cluster overhead, but meet data retention requirements.  The `close` command makes it possible to do in a scripted way.
 
 ## Flags
 
-* `-c` or `--close` Close indices older than the specified number of days.
+```
+$ curator close --help
+usage: curator.py close [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+                        --older-than OLDER_THAN
+                        [--exclude-pattern EXCLUDE_PATTERN]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PREFIX, --prefix PREFIX
+                        Prefix for the indices. Indices that do not have this
+                        prefix are skipped. Default: logstash-
+  -s SEPARATOR, --separator SEPARATOR
+                        TIME_UNIT separator. Default: .
+  -T TIME_UNIT, --time-unit TIME_UNIT
+                        Unit of time to reckon by: [days, hours] Default: days
+  --older-than OLDER_THAN
+                        Close indices older than n TIME_UNITs
+  --exclude-pattern EXCLUDE_PATTERN
+                        Exclude indices matching provided pattern, e.g.
+                        2014.06.08
+```
 
 ## Example
 
 Close Logstash indices older than 15 days:
 
-    curator --close 15
+    curator close --older-than 15
