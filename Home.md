@@ -3,7 +3,6 @@
 ## Usage
 * [[Installation]]
 * [[Examples]]
-* [[Order of Operations]]
 * [[Combined Arguments]]
 * [[Logstash]]
 * [[FAQ]]
@@ -16,8 +15,7 @@
 * [[Disable Bloom Filter Cache]]
 * [[Optimize]]
 * [[Routing Allocation]] (Shard and Index-level routing)
-* [[Curation Style]]
-* [[Order of Operations]]
+* [[Snapshot]] Capture per-index snapshots
 * [[Combined Arguments]]
 
 ## Less common flags and settings
@@ -25,7 +23,7 @@
 * [[Port]] (See [[Host]]).
 * [[Separator]]
 * [[Dry Run]] (execute, but make no changes)
-* [[Show Indices]]
+* [[Show]] Show indices and snapshots
 * [[URL Prefix]]
 * [[SSL]]
 * [[Version]]
