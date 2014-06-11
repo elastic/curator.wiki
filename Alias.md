@@ -38,3 +38,6 @@ Add indices older than 30 days to alias `last_month`:
 Remove indices older than 60 days from alias `last_month`:
 
      curator alias --unalias-older-than 60 --alias last_month
+
+## Warning
+There are currently no safety checks to preserve an alias.  If you remove the last index from an alias, it will likely be deleted immediately.
