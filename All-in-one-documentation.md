@@ -34,7 +34,7 @@ If your values match these you do not need to include them.  The value of `prefi
 
 ### Examples
 
-### Alias
+### Add/Remove indices from an Alias
 
 Add indices older than 30 days to alias `last_month`:
 
