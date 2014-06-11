@@ -1,7 +1,5 @@
 # Index Routing and Allocation
 
-*Available in 1.1.0-dev*
-
 ## Summary
 From the [Elasticsearch Shard Allocation Filtering Documentation](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/index-modules-allocation.html#shard-allocation-filtering):
 > Allows to control the allocation of indices on nodes based on include/exclude filters. The filters can be set both on the index level and on the cluster level. Lets start with an example of setting it on the cluster level:
@@ -54,12 +52,32 @@ In like fashion, you would need to guarantee that new indexes are tagged with th
 
 ## Flags
 
-* `-r` or `--require` Affix the rule indicated by `--require_rule` to indices older than the specified number of days.
-* `--require_rule` The rule to apply.
+```
+$ curator allocation --help
+usage: curator allocation [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+                             --older-than OLDER_THAN --rule RULE
+                             [--exclude-pattern EXCLUDE_PATTERN]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PREFIX, --prefix PREFIX
+                        Prefix for the indices. Indices that do not have this
+                        prefix are skipped. Default: logstash-
+  -s SEPARATOR, --separator SEPARATOR
+                        TIME_UNIT separator. Default: .
+  -T TIME_UNIT, --time-unit TIME_UNIT
+                        Unit of time to reckon by: [days, hours] Default: days
+  --older-than OLDER_THAN
+                        Apply rule to indices older than n TIME_UNITs
+  --rule RULE           Routing allocation rule to apply, e.g. tag=ssd
+  --exclude-pattern EXCLUDE_PATTERN
+                        Exclude indices matching provided pattern, e.g.
+                        2014.06.08
+```
 
 ## Example
 Apply the `tag` value of `hdd` to Logstash indices older than 2 days:
 
-    curator --require 2 --require_rule tag=hdd
+    curator allocation --older-than 2 --rule tag=hdd
 
 This will append the setting `index.routing.allocation.require.tag=hdd` to indices older than 2 days.
