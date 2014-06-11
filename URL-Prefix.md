@@ -8,7 +8,9 @@ In some cases you may be obliged to connect to your Elasticsearch cluster throug
 * `--host` If the URL is not available at the default [[host]] `localhost`, the correct host must be specified here.
 * `--port` If the target host is not listening on the default [[port]] of 9200, the correct port must be specified here.
 
+These flags **must** appear before any [[command]].
+
 ## Example
 Delete Logstash indices older than 30 days for a cluster at `http://example.com/elasticsearch`:
 
-    curator --host example.com --port 80 --url_prefix elasticsearch --delete 30
+    curator --host example.com --port 80 --url_prefix elasticsearch delete --older-than 30
