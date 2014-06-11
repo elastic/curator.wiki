@@ -47,6 +47,14 @@ Capture a snapshot of each index older than 20 days into repository REPOSITORY_N
 
      curator snapshot --older-than 20 --repository REPOSITORY_NAME
 
+Snapshot most recent 3 indices matching [[prefix]] `.marvel-` to REPOSITORY_NAME:
+
+     curator snapshot --most-recent 3 --prefix .marvel- --repository REPOSITORY_NAME
+
+Delete snapshots older than 365 days from REPOSITORY_NAME:
+
+     curator snapshot --delete-older-than 365 --repository REPOSITORY_NAME
+
 ## [[Show]] Indices or Snapshots matching prefix
 
 Display a list of all indices matching [[prefix]] (`logstash-` by default):
