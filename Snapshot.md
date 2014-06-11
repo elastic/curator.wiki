@@ -5,13 +5,17 @@ This [[command]] allows you to capture snapshots of indices into a pre-made repo
 
 One snapshot will be created per index, and it will take its name from the index, e.g. an index named `logstash-2014.06.10` will yield a snapshot named `logstash-2014.06.10`.  The only index in each snapshot will be that matching index.  This means if you are trying to snapshot multiple indices, it will loop through them one at a time, and it could take a while.  **You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
 
+In some cases (notably when uploading Elasticsearch Marvel indices so others can see your performance data) it may be desirable to capture the most recent indices, rather than those older than a given number of days.  This can be done with the `--most-recent` flag.
+
+Snapshots can also be deleted from the repository with the `--delete-older-than` flag.
+
 ## Flags
 ```
 $ curator snapshot --help
 usage: curator snapshot [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
                            [--exclude-pattern EXCLUDE_PATTERN] --repository
                            REPOSITORY
-                           [--older-than OLDER_THAN | --most-recent MOST_RECENT | --delete-older-than DELETE_OLDER_THAN | --show-snapshots]
+                           [--older-than OLDER_THAN | --most-recent MOST_RECENT | --delete-older-than DELETE_OLDER_THAN]
                            [--no_wait_for_completion] [--ignore_unavailable]
                            [--include_global_state] [--partial]
 
@@ -46,12 +50,19 @@ optional arguments:
   --partial             Do not fail if primary shard is unavailable.
                         Default=False
 ```
-## Example
+## Examples
 
 Snapshot indices older than 20 days to REPOSITORY_NAME:
 
 	curator snapshot --older-than 20 --repository REPOSITORY_NAME     
 
+Snapshot most recent 3 indices matching [[prefix]] `.marvel-` to REPOSITORY_NAME:
+
+     curator snapshot --most-recent 3 --prefix .marvel- --repository REPOSITORY_NAME
+
+Delete snapshots older than 365 days from REPOSITORY_NAME:
+
+     curator snapshot --delete-older-than 365 --repository REPOSITORY_NAME
 
 ### Regarding timeouts
 A default of 6 hours (21600 seconds) will be applied for the `snapshot` [[command]].  Since a snapshot can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
