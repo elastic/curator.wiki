@@ -6,14 +6,35 @@ From the [Elasticsearch Bloom Filter Posting Format documentation](http://www.el
 > 
 > In these cases you can disable loading of the bloom filter on a per-index basis by updating the index settings
 
-This setting is especially relevant to Logstash and Marvel use-cases.  The `--bloom` flag allows you to disable the bloom filter cache for indices older than the specified number of days.
+This setting is especially relevant to Logstash and Marvel use-cases.  The `bloom` [[command]] allows you to disable the bloom filter cache for indices older than the specified number of days.
 
 ## Flags
 
-* `-b` or `--bloom` Disable the bloom filter cache for indices older than the specified number of days.
+```
+$ curator bloom --help
+usage: curator.py bloom [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+                        --older-than OLDER_THAN
+                        [--exclude-pattern EXCLUDE_PATTERN]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PREFIX, --prefix PREFIX
+                        Prefix for the indices. Indices that do not have this
+                        prefix are skipped. Default: logstash-
+  -s SEPARATOR, --separator SEPARATOR
+                        TIME_UNIT separator. Default: .
+  -T TIME_UNIT, --time-unit TIME_UNIT
+                        Unit of time to reckon by: [days, hours] Default: days
+  --older-than OLDER_THAN
+                        Disable bloom filter cache for indices older than n
+                        TIME_UNITs
+  --exclude-pattern EXCLUDE_PATTERN
+                        Exclude indices matching provided pattern, e.g.
+                        2014.06.08
+```
 
 ## Example
 
 Disable the bloom filter for Logstash indices older than 1 day:
 
-    curator --bloom 1
+    curator bloom --older-than 1
