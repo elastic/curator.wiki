@@ -11,8 +11,8 @@ With some commands (e.g. `optimize`) the default behavior is to wait until the o
 
 ## Flags
 ```
-$ curator/curator.py optimize --help
-usage: curator.py optimize [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
+$ curator optimize --help
+usage: curator optimize [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
                            --older-than OLDER_THAN
                            [--max_num_segments MAX_NUM_SEGMENTS]
 
