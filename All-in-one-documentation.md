@@ -34,6 +34,16 @@ If your values match these you do not need to include them.  The value of `prefi
 
 ### Examples
 
+### Alias
+
+Add indices older than 30 days to alias `last_month`:
+
+     curator alias --alias-older-than 30 --alias last_month
+
+Remove indices older than 60 days from alias `last_month`:
+
+     curator alias --unalias-older-than 60 --alias last_month
+
 #### Delete indices
 
 Delete indices older than 30 days:
