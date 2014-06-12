@@ -1,7 +1,7 @@
 # Snapshot
 
 ## Summary
-This [[command]] allows you to capture snapshots of indices into a pre-made repository.  You can use curator to capture snapshots to a pre-defined repository.  To create a repository you can [use the API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-snapshots.html#_repositories), or the `es_repo_mgr` script (included with curator 1.1.0).  There are other tools available.
+This [[command]] allows you to capture snapshots of indices into a pre-existing repository.  To create a repository you can [use the API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-snapshots.html#_repositories), or the `es_repo_mgr` script (included with curator 1.1.0).  There are other tools available.
 
 One snapshot will be created per index, and it will take its name from the index, e.g. an index named `logstash-2014.06.10` will yield a snapshot named `logstash-2014.06.10`.  The only index in each snapshot will be that matching index.  This means if you are trying to snapshot multiple indices, it will loop through them one at a time, and it could take a while.  **You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
 
