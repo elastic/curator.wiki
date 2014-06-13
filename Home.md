@@ -17,7 +17,7 @@
 * `show` [[Show]] indices and snapshots
 * `snapshot` [[Snapshot]]
 
-## Less common flags and settings
+## Flags and settings
 * [[Help]]
 * [[Port]] (See [[Host]]).
 * [[Separator]]
