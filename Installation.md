@@ -5,7 +5,7 @@ There are a few ways to install curator.  This page covers a few of them.
 
 ## Installation: Recommended
 
-The recommended installation procedure utilizes python pip:
+The recommended installation procedure utilizes [python pip](https://pip.pypa.io/en/latest/installing.html):
 
     pip install elasticsearch-curator
 
