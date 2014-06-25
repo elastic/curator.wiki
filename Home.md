@@ -30,5 +30,8 @@
 * [[Loglevel]]
 * [[Debug]]
 
+* [[Older-Than]]
+* [[Time-Unit]]
+
 ## Errata
 * [[Combined Arguments]]
