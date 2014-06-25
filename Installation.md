@@ -18,7 +18,20 @@ Any other version-sepecific installation will follow this basic pattern.
 
 ## Installation: PIP installation from source
 
-### TBD
+Download and install [urllib3](https://pypi.python.org/pypi/urllib3)
+
+    wget https://pypi.python.org/packages/source/u/urllib3/urllib3-1.8.3.tar.gz
+    pip install urllib3-1.8.3.tar.gz
+
+Download and install [elasticsearch-py](https://github.com/elasticsearch/elasticsearch-py/archive/master.zip)
+
+    wget https://github.com/elasticsearch/elasticsearch-py/archive/master.zip -O elasticsearch-py.zip
+    pip install elasticsearch-py.zip
+
+Download and install [curator](https://github.com/elasticsearch/curator/archive/master.zip)
+
+    wget https://github.com/elasticsearch/curator/archive/master.zip -O elasticsearch-curator.zip
+    pip install elasticsearch-curator.zip
 
 ## Installation: Source
 
