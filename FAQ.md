@@ -18,4 +18,16 @@ Even though it is neither recommended, nor best practices, it is still possible 
 
 ----
 
+# Q: How do I fix "Could not find a valid timestamp from the index" errors?
+
+## A: Typically this is because the `prefix` was not set properly.  
+```
+  -p PREFIX, --prefix PREFIX
+                        Prefix for the indices. Indices that do not have this
+                        prefix are skipped. Default: logstash-
+```
+Note that the default prefix of `logstash-` has a trailing `-`.  The `prefix` should be every character up to the date string.
+
+An older issue describing this is [here](https://github.com/elasticsearch/curator/issues/76).
+
 # Add more FAQs here...
