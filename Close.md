@@ -10,8 +10,8 @@ Sometimes it makes sense to close an index so as to reduce cluster overhead, but
 
 ```
 $ curator close --help
-usage: curator close [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
-                        --older-than OLDER_THAN
+usage: curator close [-h] [-p PREFIX] [--timestring TIMESTRING]
+                        [-T TIME_UNIT] --older-than OLDER_THAN
                         [--exclude-pattern EXCLUDE_PATTERN]
 
 optional arguments:
@@ -19,10 +19,12 @@ optional arguments:
   -p PREFIX, --prefix PREFIX
                         Prefix for the indices. Indices that do not have this
                         prefix are skipped. Default: logstash-
-  -s SEPARATOR, --separator SEPARATOR
-                        TIME_UNIT separator. Default: .
+  --timestring TIMESTRING
+                        Python strftime string to match your index definition,
+                        e.g. 2014.07.15 would be %Y.%m.%d
   -T TIME_UNIT, --time-unit TIME_UNIT
-                        Unit of time to reckon by: [days, hours] Default: days
+                        Unit of time to reckon by: [hours|days|weeks] Default:
+                        days
   --older-than OLDER_THAN
                         Close indices older than n TIME_UNITs
   --exclude-pattern EXCLUDE_PATTERN
