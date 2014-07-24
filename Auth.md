@@ -1,7 +1,7 @@
 # Authentication
 
 ## Summary
-Allow simple HTTP Authentication (e.g. `user:pass`) to an Elasticsearch instance as part of the Curator flow.
+Allow basic HTTP authentication (e.g. `user:pass`) to an Elasticsearch instance as part of the Curator flow.
 
 ## Flags
 * `--auth` A username and password in the format of `username:password`.  Default value is `None`
