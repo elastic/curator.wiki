@@ -10,8 +10,8 @@ This is the original use-case for curator: Pruning indices older than a given nu
 
 ```
 $ curator delete --help
-usage: curator delete [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
-                         [--exclude-pattern EXCLUDE_PATTERN]
+usage: curator delete [-h] [-p PREFIX] [--timestring TIMESTRING]
+                         [-T TIME_UNIT] [--exclude-pattern EXCLUDE_PATTERN]
                          [--older-than OLDER_THAN | --disk-space DISK_SPACE]
 
 optional arguments:
@@ -19,10 +19,12 @@ optional arguments:
   -p PREFIX, --prefix PREFIX
                         Prefix for the indices. Indices that do not have this
                         prefix are skipped. Default: logstash-
-  -s SEPARATOR, --separator SEPARATOR
-                        TIME_UNIT separator. Default: .
+  --timestring TIMESTRING
+                        Python strftime string to match your index definition,
+                        e.g. 2014.07.15 would be %Y.%m.%d
   -T TIME_UNIT, --time-unit TIME_UNIT
-                        Unit of time to reckon by: [days, hours] Default: days
+                        Unit of time to reckon by: [hours|days|weeks] Default:
+                        days
   --exclude-pattern EXCLUDE_PATTERN
                         Exclude indices matching provided pattern, e.g.
                         2014.06.08
