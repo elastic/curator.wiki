@@ -20,7 +20,7 @@
 ## Flags and settings
 * [[Help]]
 * [[Port]] (See [[Host]]).
-* [[Separator]]
+* [[Separator]] (deprecated since v1.2.0)
 * [[Dry Run]] (execute, but make no changes)
 * [[Show]] Show indices and snapshots
 * [[URL Prefix]]
@@ -28,9 +28,11 @@
 * [[Version]]
 * [[Logfile]]
 * [[Loglevel]]
+* [[Logformat]]
 * [[Debug]]
 * [[Older-Than]]
 * [[Time-Unit]]
+* [[Timestring]]
 
 ## Errata
 * [[Combined Arguments]]
