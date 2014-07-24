@@ -24,6 +24,7 @@
 * [[Dry Run]] (execute, but make no changes)
 * [[Show]] Show indices and snapshots
 * [[URL Prefix]]
+* [[Auth]]
 * [[SSL]]
 * [[Version]]
 * [[Logfile]]
