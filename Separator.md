@@ -1,5 +1,9 @@
 # Separator
 
+## This argument exists only in versions < 1.2.0
+
+***
+
 ## Summary
 By default, Logstash creates indices in a pattern of `logstash-YYYY.MM.dd`.  The [[prefix]] is `logstash-` while the _date_ separator is `.`.  If you have created a custom date pattern, you can change the separator character with the `--separator` flag.
 
