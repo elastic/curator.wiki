@@ -12,9 +12,9 @@ Snapshots can also be deleted from the repository with the `--delete-older-than`
 ## Flags
 ```
 $ curator snapshot --help
-usage: curator snapshot [-h] [-p PREFIX] [-s SEPARATOR] [-T TIME_UNIT]
-                           [--exclude-pattern EXCLUDE_PATTERN] --repository
-                           REPOSITORY
+usage: curator snapshot [-h] [-p PREFIX] [--timestring TIMESTRING]
+                           [-T TIME_UNIT] [--exclude-pattern EXCLUDE_PATTERN]
+                           --repository REPOSITORY
                            [--older-than OLDER_THAN | --most-recent MOST_RECENT | --delete-older-than DELETE_OLDER_THAN]
                            [--no_wait_for_completion] [--ignore_unavailable]
                            [--include_global_state] [--partial]
@@ -24,10 +24,12 @@ optional arguments:
   -p PREFIX, --prefix PREFIX
                         Prefix for the indices. Indices that do not have this
                         prefix are skipped. Default: logstash-
-  -s SEPARATOR, --separator SEPARATOR
-                        TIME_UNIT separator. Default: .
+  --timestring TIMESTRING
+                        Python strftime string to match your index definition,
+                        e.g. 2014.07.15 would be %Y.%m.%d
   -T TIME_UNIT, --time-unit TIME_UNIT
-                        Unit of time to reckon by: [days, hours] Default: days
+                        Unit of time to reckon by: [hours|days|weeks] Default:
+                        days
   --exclude-pattern EXCLUDE_PATTERN
                         Exclude indices matching provided pattern, e.g.
                         2014.06.08
@@ -39,7 +41,6 @@ optional arguments:
                         Capture snapshots for n most recent number of indices.
   --delete-older-than DELETE_OLDER_THAN
                         Delete snapshots older than n TIME_UNITs.
-  --show-snapshots      Show all snapshots in REPOSITORY.
   --no_wait_for_completion
                         Do not wait until complete to return. Waits by
                         default.
