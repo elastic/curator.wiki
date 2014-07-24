@@ -28,7 +28,13 @@ The default values for the following are:
     -t (or --timeout) 30
     -T (or --time-unit) days
     -p (or --prefix) logstash-
-    -s (or --separator) .
+    --timestring (depends on --time-unit)
+
+The alternate values for `-T` (or `--time-unit`) are `hours` and `weeks`.  You can construct date strings using [python strftime formatting](https://docs.python.org/2/library/datetime.html#strftime-and-strptime-behavior).  The default `--timestring`s for these `--time-unit`s are as follows:
+
+    days:   %Y.%m.%d
+    hours:  %Y.%m.%d.%H
+    weeks:  %Y.%W
 
 If your values match these you do not need to include them.  The value of `prefix` should be everything before the date string, i.e. `--prefix .marvel-` would match index `.marvel-2014.05.27`, and all other indices beginning with `.marvel-` (don't forget the trailing hyphen!).
 
@@ -127,8 +133,9 @@ Display a list of all snapshots in REPOSITORY_NAME matching [[prefix]] (`logstas
 
 * `--dry-run` Will not actually perform actions, but will log the attempts.  Can also use `-n`.
 * `--debug` Enables debug logging.  Can also use `-D`.
-* `--loglevel` Specify desired log level. `INFO` by default.  Can also use `-ll`.
+* `--loglevel` Specify desired log level. `INFO` by default..
 * `--logfile` Path to desired log file (STDOUT by default).  Can also use `-l`.
+* `--logformat` `[default|logstash]` Defaults to `default`.
 
 ### Argument combining
 
