@@ -1,4 +1,16 @@
 # Curator Documentation
+Like a museum curator manages the exhibits and collections on display, Elasticsearch Curator helps you curate, or manage your time-series indices, with commands like:
+
+    delete
+    optimize
+    close
+    snapshot
+    alias
+
+…and more!
+
+Browse through the documentation here for more information.
+
 ## [[All-in-One documentation]]
 ## Usage
 * [[Installation]]
