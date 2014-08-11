@@ -67,3 +67,6 @@ Delete snapshots older than 365 days from REPOSITORY_NAME:
 
 ### Regarding timeouts
 A default of 6 hours (21600 seconds) will be applied for the `snapshot` [[command]].  Since a snapshot can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
+
+### Regarding repositories
+Curator itself is completely repository agnostic.  If you've created a repository in any way, curator can make use of it.  However, it must be noted that the S3 repository type cannot be used without having the [AWS Cloud Plugin for Elasticsearch](https://github.com/elasticsearch/elasticsearch-cloud-aws#s3-repository) installed on each master and data node in your cluster.  The `es_repo_mgr` script can assist in creation of an S3 repository, but creation of the repository will fail without this plugin being installed first.
