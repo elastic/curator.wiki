@@ -39,6 +39,7 @@ Browse through the documentation here for more information.
 * [[Auth]]
 * [[SSL]]
 * [[Version]]
+* [[Master-Only]]
 * [[Logfile]]
 * [[Loglevel]]
 * [[Logformat]]
