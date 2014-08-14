@@ -6,7 +6,7 @@ In some situations, primarily with automated deployments, it makes sense to inst
 ## Flags
 * `--master-only` Verify that the node is the elected master before continuing
 
-These flags **must** appear before any [[command]].
+This flag **must** appear before any [[command]].
 
 ## Example
 Delete Logstash indices older than 30 days only if the local host is the master node
