@@ -16,8 +16,6 @@ days|`%Y.%m.%d`
 hours|`%Y.%m.%d.%H`
 weeks|`%Y.%W`
 
-These flags **must** come before any [[command]].
-
 ## Example.
 Delete Logstash indices older than 30 days matching the `--timestring` `%Y%m%d`:
 
