@@ -4,7 +4,7 @@
 The logfile flag allows curator log output to be sent to the specified file name.
 
 ## Flags
-* `-l` or `--logfile` Target file for log output.  Default: `STDOUT`
+* `--logfile` Target file for log output.  Default: `STDOUT`
 * `--loglevel` The minimum severity level to log.  Default: `INFO` See [[Loglevel]]
 
 These flags **must** come before any [[command]].
