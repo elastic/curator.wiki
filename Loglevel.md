@@ -4,7 +4,7 @@
 Set the minimum acceptable log severity to display.  Default: `INFO`
 
 ## Flags
-* `-l` or `--logfile` Target file for log output. Default: `STDOUT` See [[Logfile]].
+* `--logfile` Target file for log output. Default: `STDOUT` See [[Logfile]].
 * `--loglevel` The minimum severity level to log.  Default: `INFO`
 
 These flags **must** come before any [[command]].
