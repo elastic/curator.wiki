@@ -1,9 +1,11 @@
 # Prefix
 
 ## Summary
-In order to restrict behavior to only certain indices, curator expects each index to be prefixed.  For example, if your Logstash indices follow the default pattern, they are created in the pattern of `logstash-YYYY.MM.dd`.  The prefix in this example is `logstash-`, or *everything up to the [[timestring]]* of `YYYY.MM.dd`.  Another commonly used prefix is `.marvel-`, used in conjunction with Elasticsearch Marvel indices.  
+In order to restrict behavior to only certain indices, curator expects the user to define how to match indices.  For example, if your Logstash indices follow the default pattern, they are created in the pattern of `logstash-YYYY.MM.dd`.  The prefix in this example is `logstash-`, or *everything up to the [[timestring]]* of `YYYY.MM.dd`.  Another commonly used prefix is `.marvel-`, used in conjunction with Elasticsearch Marvel indices.
 
-Typically an index name would fit the pattern of [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
+A [[suffix]] can add more flexibility in index naming.  
+
+To curator, an index name fits the pattern [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
 
 ## Flags
 
