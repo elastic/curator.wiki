@@ -3,7 +3,11 @@
 ## Summary
 This [[command]] allows you to capture snapshots of indices into a pre-existing repository.  To create a repository you can [use the API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-snapshots.html#_repositories), or the `es_repo_mgr` script (included since curator 1.1.0).  There are other tools available.
 
-One snapshot will be created per index, and it will take its name from the index, e.g. an index named `logstash-2014.06.10` will yield a snapshot named `logstash-2014.06.10`.  The only index in each snapshot will be that matching index.  This means if you are trying to snapshot multiple indices, it will loop through them one at a time, and it could take a while.  **You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
+In curator v2.0, snapshots are now incremental and can support multiple indices per snapshot. Snapshotting to a named snapshot is also possible, otherwise the default snapshot name will be the snapshot prefix + a timestamp, e.g. `curator-%Y%m%d%H%M%S` (or YearMonthDayHourMinuteSecond).  The default snapshot prefix is `curator-`, but that can be overridden with the `--snapshot-prefix` flag.  With incremental snapshotting, only new data will be backed up.
+
+Since curator v2.0, snapshot deletion is based on the time when the snapshot was made, rather than the age of the contained index.  However, **it is important to note that data that exists as part of other, existing snapshots will persist even if an older snapshot is deleted**, e.g. if `logstash-2014.08.24` is in snapshot `curator-20140824023006` and also in snapshot `curator-20140915023023`, deleting snapshot `curator-20140824023006` will not result in index `logstash-2014.08.24` being deleted from snapshot `curator-20140915023023`.
+
+**You may need to set the initial timeout to something ridiculously large** if you're just barely capturing snapshots.  Another potential solution would be to snap them incrementally by changing the `--older-than` setting.
 
 In some cases (notably when uploading [Elasticsearch Marvel](http://www.elasticsearch.org/overview/marvel/) indices so others can see your performance data) it may be desirable to capture the most recent indices, rather than those older than a given number of days.  This can be done with the `--most-recent` flag.
 
@@ -12,31 +16,39 @@ Snapshots can also be deleted from the repository with the `--delete-older-than`
 ## Flags
 ```
 $ curator snapshot --help
-usage: curator snapshot [-h] [-p PREFIX] [--timestring TIMESTRING]
-                           [-T TIME_UNIT] [--exclude-pattern EXCLUDE_PATTERN]
-                           --repository REPOSITORY
-                           [--older-than OLDER_THAN | --most-recent MOST_RECENT | --delete-older-than DELETE_OLDER_THAN]
-                           [--no_wait_for_completion] [--ignore_unavailable]
-                           [--include_global_state] [--partial]
+usage: curator snapshot [-h] [--timestring TIMESTRING] [--prefix PREFIX]
+                        [--suffix SUFFIX] [--time-unit TIME_UNIT]
+                        [--exclude-pattern EXCLUDE_PATTERN] --repository
+                        REPOSITORY [--snapshot-name SNAPSHOT_NAME]
+                        [--snapshot-prefix SNAPSHOT_PREFIX]
+                        [--older-than OLDER_THAN | --all-indices | --most-recent MOST_RECENT | --delete-older-than DELETE_OLDER_THAN]
+                        [--no_wait_for_completion] [--ignore_unavailable]
+                        [--include_global_state] [--partial]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p PREFIX, --prefix PREFIX
-                        Prefix for the indices. Indices that do not have this
-                        prefix are skipped. Default: logstash-
   --timestring TIMESTRING
                         Python strftime string to match your index definition,
                         e.g. 2014.07.15 would be %Y.%m.%d
-  -T TIME_UNIT, --time-unit TIME_UNIT
-                        Unit of time to reckon by: [hours|days|weeks] Default:
-                        days
+  --prefix PREFIX       Define a prefix. Index name = PREFIX + TIMESTRING +
+                        SUFFIX. Default: logstash-
+  --suffix SUFFIX       Define a suffix. Index name = PREFIX + TIMESTRING +
+                        SUFFIX. Default: Empty
+  --time-unit TIME_UNIT
+                        Unit of time to reckon by: [hours|days|weeks|months]
+                        Default: days
   --exclude-pattern EXCLUDE_PATTERN
                         Exclude indices matching provided pattern, e.g.
                         2014.06.08
   --repository REPOSITORY
                         Repository name
+  --snapshot-name SNAPSHOT_NAME
+                        Override default name.
+  --snapshot-prefix SNAPSHOT_PREFIX
+                        Override default name.
   --older-than OLDER_THAN
                         Capture snapshots for indices older than n TIME_UNITs.
+  --all-indices         Capture "_all" indices (Elasticsearch default).
   --most-recent MOST_RECENT
                         Capture snapshots for n most recent number of indices.
   --delete-older-than DELETE_OLDER_THAN
@@ -46,8 +58,7 @@ optional arguments:
                         default.
   --ignore_unavailable  Ignore unavailable shards/indices. Default=False
   --include_global_state
-                        Store cluster global state with snapshot.
-                        Default=False
+                        Store cluster global state with snapshot. Default=True
   --partial             Do not fail if primary shard is unavailable.
                         Default=False
 ```
