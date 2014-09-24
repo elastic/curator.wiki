@@ -1,7 +1,7 @@
 # Curator Documentation
 Like a museum curator manages the exhibits and collections on display, Elasticsearch Curator helps you curate, or manage your time-series indices.
 
- - [[Installing]]
+ - [[Installation]]
  - [[Upgrading]]
 
 ## Curator API Documentation (External)
