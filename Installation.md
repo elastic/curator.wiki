@@ -28,11 +28,14 @@ Download and install [elasticsearch-py](https://github.com/elasticsearch/elastic
     wget https://github.com/elasticsearch/elasticsearch-py/archive/master.zip -O elasticsearch-py.zip
     pip install elasticsearch-py.zip
 
+Download and install [argparse](https://pypi.python.org/packages/source/a/argparse/argparse-1.2.1.tar.gz)
+
+    wget https://pypi.python.org/packages/source/a/argparse/argparse-1.2.1.tar.gz -O argparse-1.2.1.tar.gz
+    pip install argparse-1.2.1.tar.gz
+
 Download and install [curator](https://github.com/elasticsearch/curator/archive/master.zip)
 
     wget https://github.com/elasticsearch/curator/archive/master.zip -O elasticsearch-curator.zip
     pip install elasticsearch-curator.zip
-
-## Installation: Source
 
 ### TBD
