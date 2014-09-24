@@ -9,7 +9,7 @@ Suffixes allow additional flexibility, in that you can have indices like:
  - `YYYY.MM.dd-suffix`
  - `YYYY.MM.dd` (where both prefix and suffix are empty).
 
-Typically an index name would fit the pattern of [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
+To curator, an index name fits the pattern [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
 
 ## Flags
 
