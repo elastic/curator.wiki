@@ -54,27 +54,29 @@ In like fashion, you would need to guarantee that new indexes are tagged with th
 
 ```
 $ curator allocation --help
-usage: curator allocation [-h] [-p PREFIX] [--timestring TIMESTRING]
-                             [-T TIME_UNIT] --older-than OLDER_THAN --rule
-                             RULE [--exclude-pattern EXCLUDE_PATTERN]
+usage: curator allocation [-h] [--timestring TIMESTRING] [--prefix PREFIX]
+                          [--suffix SUFFIX] [--time-unit TIME_UNIT]
+                          [--exclude-pattern EXCLUDE_PATTERN] --older-than
+                          OLDER_THAN --rule RULE
 
 optional arguments:
   -h, --help            show this help message and exit
-  -p PREFIX, --prefix PREFIX
-                        Prefix for the indices. Indices that do not have this
-                        prefix are skipped. Default: logstash-
   --timestring TIMESTRING
                         Python strftime string to match your index definition,
                         e.g. 2014.07.15 would be %Y.%m.%d
-  -T TIME_UNIT, --time-unit TIME_UNIT
-                        Unit of time to reckon by: [hours|days|weeks] Default:
-                        days
-  --older-than OLDER_THAN
-                        Apply rule to indices older than n TIME_UNITs
-  --rule RULE           Routing allocation rule to apply, e.g. tag=ssd
+  --prefix PREFIX       Define a prefix. Index name = PREFIX + TIMESTRING +
+                        SUFFIX. Default: logstash-
+  --suffix SUFFIX       Define a suffix. Index name = PREFIX + TIMESTRING +
+                        SUFFIX. Default: Empty
+  --time-unit TIME_UNIT
+                        Unit of time to reckon by: [hours|days|weeks|months]
+                        Default: days
   --exclude-pattern EXCLUDE_PATTERN
                         Exclude indices matching provided pattern, e.g.
                         2014.06.08
+  --older-than OLDER_THAN
+                        Apply rule to indices older than n TIME_UNITs
+  --rule RULE           Routing allocation rule to apply, e.g. tag=ssd
 ```
 
 ## Example
