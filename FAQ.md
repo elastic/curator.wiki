@@ -14,7 +14,9 @@ While you could store different types within different indices (e.g. syslog-2014
 While it may be desirable to have different life-cycles for your data, sometimes it's just easier and cheaper to store everything as long as the longest life-cycle you wish to maintain.
 
 ### Post-script:
-Even though it is neither recommended, nor best practices, it is still possible to perform these search & delete operations yourself, using the API. Curator will not be modified to perform operations such as these, however.  Curator is meant to manage at the index level, rather than the data level.
+Even though it is neither recommended*, nor best practices, it is still possible to perform these search & delete operations yourself, using the API. Curator will not be modified to perform operations such as these, however.  Curator is meant to manage at the index level, rather than the data level.
+
+\*There are reasons Elasticsearch does not recommend this, particularly for time-series data.  For more information read http://blog.mikemccandless.com/2011/02/visualizing-lucenes-segment-merges.html and watch what happens to your segments when you delete data.
 
 ----
 
