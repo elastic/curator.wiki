@@ -81,3 +81,17 @@ A default of 6 hours (21600 seconds) will be applied for the `snapshot` [[comman
 
 ### Regarding repositories
 Curator itself is completely repository agnostic.  If you've created a repository in any way, curator can make use of it.  However, it must be noted that the S3 repository type cannot be used without having the [AWS Cloud Plugin for Elasticsearch](https://github.com/elasticsearch/elasticsearch-cloud-aws#s3-repository) installed on each master and data node in your cluster.  The `es_repo_mgr` script can assist in creation of an S3 repository, but creation of the repository will fail without this plugin being installed first.
+
+## Errata
+The `--most-recent` flag only works on elements in a list, choosing the "newest" when sorted.  This means that even with regular expressions, only the elements earliest in the list will be selected, regardless of date.  For example, if I had both `logstash-2014.10.xx` and `.marvel-2014.10.xx` indices, I would only be snapping the latest `logstash-2014.10.xx` indices:
+```
+$ curator -n snapshot --repository TESTING --snapshot-prefix foo --most-recent 1 --prefix \*
+2014-10-28 09:51:39,262 INFO      Job starting...
+2014-10-28 09:51:39,263 INFO      DRY RUN MODE.  No changes will be made.
+2014-10-28 09:51:39,263 INFO      Default timeout of 30 seconds is too low for command SNAPSHOT.  Overriding to 21,600 seconds (6 hours).
+2014-10-28 09:51:39,274 INFO      DRY RUN: Capturing snapshots of specified indices...
+2014-10-28 09:51:39,281 INFO      DRY RUN: Snapshot will capture indices: logstash-2014.10.28
+2014-10-28 09:51:39,281 INFO      DRY RUN: Snapshots captured for specified indices.
+2014-10-28 09:51:39,281 INFO      Done in 0:00:00.029351.
+```
+Even though I specify `*`, it only gets the most recent `logstash-*` index.
