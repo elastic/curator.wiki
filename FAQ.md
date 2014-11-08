@@ -32,4 +32,28 @@ Note that the default prefix of `logstash-` has a trailing `-`.  The `prefix` sh
 
 An older issue describing this is [here](https://github.com/elasticsearch/curator/issues/76).
 
+# Q: I'm getting an exception when I try to run the `curator` command on CentOS
+ 
+## A: Use the full path when running on CentOS
+ 
+ CentOS users experiencing an exception when they try to run the `curator` command, please run the `curator` command
+ with the full path as a workaround for now:
+ 
+     python /usr/lib/python2.6/site-packages/curator/curator_script.py
+ 
+ The exception users see without running curator with the full path looks like this:
+ 
+     [kyleprager@kpmacbookpro ~]# curator
+     Traceback (most recent call last):
+       File "/usr/bin/curator", line 5, in <module>
+         from pkg_resources import load_entry_point
+       File "/usr/lib/python2.6/site-packages/pkg_resources.py", line 2655, in <module>
+         working_set.require(__requires__)
+       File "/usr/lib/python2.6/site-packages/pkg_resources.py", line 648, in require
+         needed = self.resolve(parse_requirements(requirements))
+       File "/usr/lib/python2.6/site-packages/pkg_resources.py", line 546, in resolve
+         raise DistributionNotFound(req)
+     pkg_resources.DistributionNotFound: elasticsearch>=1.0.0,<2.0.0
+
+
 # Add more FAQs here...
