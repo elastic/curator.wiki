@@ -96,7 +96,7 @@ Please note that `--timeout` is no longer required, as in versions older than 1.
 
 Reduce the number of replicas on indices older than 7 days.
 
-**Note:** Setting this to zero will remove the default redundancy of 1 replica per shard.  This is not recommended unless you have first created a backup/[[snapshot]] of the indices in question.
+**WARNING:** Setting this to zero will remove the default redundancy of 1 replica per shard.  This is not recommended unless you have first created a backup/[[snapshot]] of the indices in question.
 
     curator replicas --older-than 7 --count 0
 
