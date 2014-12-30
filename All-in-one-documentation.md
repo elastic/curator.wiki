@@ -88,9 +88,17 @@ Optimize (Lucene forceMerge) indices older than 2 days to 2 segments per shard (
 
 Optimize (Lucene forceMerge) indices older than 2 days to 1 segment per shard:
 
-	curator optimize --older-than 2 --max_num_segments 1
+    curator optimize --older-than 2 --max_num_segments 1
 	
 Please note that `--timeout` is no longer required, as in versions older than 1.1.0.  A default of 6 hours (21600 seconds) will be applied for `optimize` and `snapshot`.  Since the optimize operation can take a long time, curator may disconnect and fail to continue with further operations if the timeout is not set high enough.  This number may need to be higher, or could be reduced depending on your scenario.  The log file will tell you how long it took to perform previous operations, which you could use as a guideline.
+
+#### Change replica count
+
+Reduce the number of replicas on indices older than 7 days.
+
+**Note:** Setting this to zero will remove the default redundancy of 1 replica per shard.  This is not recommended unless you have first created a backup/[[snapshot]] of the indices in question.
+
+    curator replicas --older-than 7 --count 0
 
 #### Shard/index allocation
 
