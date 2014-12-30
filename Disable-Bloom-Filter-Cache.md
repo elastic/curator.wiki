@@ -35,6 +35,8 @@ optional arguments:
   --older-than OLDER_THAN
                         Disable bloom filter cache for indices older than n
                         TIME_UNITs
+  --delay DELAY         Number of seconds to delay after disabling the bloom
+                        filter cache of an index.
 ```
 
 ## Example
