@@ -41,7 +41,7 @@ Remove indices from `alias_name`:
 There are currently no safety checks to preserve an alias.  If you remove the
 last index from an alias, it will be deleted immediately.
 
-#### Shard routing [[allocation]]
+#### Shard [[routing allocation]]
 
 Apply the `tag` value of `hdd` to matching indices:
 
