@@ -45,7 +45,7 @@ Browse through the documentation here for more information.
 ## Commands
 * `alias` [[Alias]] (and unalias)
 * `allocation` [[Routing Allocation]] (Shard and Index-level routing)
-* `bloom` [[Disable Bloom Filter Cache]]
+* `bloom` Disable [[Bloom]] Filter Cache
 * `close` [[Close]] indices
 * `delete` [[Delete]] indices
 * `open` [[Open]] indices
