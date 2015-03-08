@@ -1,66 +1,93 @@
 # Examples
 
-## [[Delete]] indices
+## Add/Remove indices from an [[alias]]
 
-Delete indices older than 30 days:
+Add indices to `alias_name`:
 
-    curator delete --older-than 30
+     curator alias --name alias_name indices <<index selection parameters>>
 
-Keep 1024GB (1TB) of data in elasticsearch:
+Remove indices from `alias_name`:
 
-    curator delete --disk-space 1024
+     curator alias --name alias_name --remove indices <<index selection parameters>>
 
-## [[Close]] indices
+### Warning
+There are currently no safety checks to preserve an alias.  If you remove the
+last index from an alias, it will be deleted immediately.
 
-Close indices older than 14 days:
+## Shard routing [[allocation]]
 
-    curator close --older-than 14
+Apply the `tag` value of `hdd` to matching indices:
 
-## [[Disable bloom filter cache]] for indices
+    curator allocation --rule tag=hdd indices <<index selection parameters>>
 
-Disable bloom filter for indices older than 1 day:
+This will append the setting `index.routing.allocation.require.tag=hdd` to
+the indices specified by [[index selection]].
+
+## Disable [[bloom]] filter for indices
+
+Disable bloom filter for indices older than 1:
 
     curator bloom --older-than 1
 
+## [[Close]] indices
+
+Close matching indices:
+
+    curator close indices <<index selection parameters>>
+
+## [[Delete]] indices
+
+Delete indices:
+
+    curator delete indices <<index selection parameters>>
+
+Delete snapshots:
+
+    curator delete snapshots <<snapshot selection parameters>>
+
+
+Delete indices where disk space is in excess of 1024 gigabytes (1 terabyte):
+
+    curator delete --disk-space 1024 indices <<index selection parameters>>
+
+**Note:** Deleting snapshots by space is not possible as yet.
+
+## [[Open]] indices
+
+Open matching indices:
+
+    curator open indices <<index selection parameters>>
+
 ## [[Optimize]] (Lucene forceMerge) indices
 
-*Optimize* is a bit of a misnomer.  It is in actuality a Lucene forceMerge operation. With time-series data in a per-day index, Lucene does a good job of keeping the number of segments low.  However, if no new data is being ingested, no further segment merging will happen.  There are some minor performance benefits from merging segments down to a smaller count, but a greater benefit when it comes to restarts [e.g. version upgrades, etc.] after a shutdown: with fewer segments to have to validate, the cluster comes back up sooner.
+Optimize matching indices to 2 segments per shard (the default):
 
-Optimize (Lucene forceMerge) indices older than 2 days to 2 segments per shard (the default is 2):
+    curator optimize indices <<index selection parameters>>
 
-    curator optimize --older-than 2
+Optimize matching indices older than 2 days to 1 segment per shard, and delay
+120 seconds between indices:
 
-Optimize (Lucene forceMerge) indices older than 2 days to 1 segment per shard:
+    curator optimize --max_num_segments 1 --delay 120 indices <<index selection parameters>>
 
-	curator optimize --older-than 2 --max_num_segments 1
+## Change shard [[replicas]] count
 
-## Index [[Routing Allocation]]
+Change the replica count to zero for matching indices:
 
-You can use curator to apply routing tags to your indices.  This is useful for migrating stale indices from your heavy-duty indexing boxes to slower-hardware search boxes.  Read more [here](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-cluster.html#allocation-filtering) about the `index.routing.allocation.require.*` settings.  In order for the index-level settings to work, you must also have corresponding node-level settings.
+    curator replicas --count 0 indices <<index selection parameters>>
 
-Apply setting `index.routing.allocation.require.tag=done_indexing` to indices older than 2 days:
+## [[Show]] indices or snapshots
 
-	curator allocation --older-than 2 --rule tag=done_indexing
+Display a list of indices matching the selection parameters:
 
-## Index [[Snapshot]]
-Capture a snapshot of each index older than 20 days into repository REPOSITORY_NAME:
+  curator show --show-indices indices <<index selection parameters>>
 
-     curator snapshot --older-than 20 --repository REPOSITORY_NAME
+Display a list of snapshots in the named repository matching the selection
+parameters:
 
-Snapshot most recent 3 indices matching [[prefix]] `.marvel-` to REPOSITORY_NAME:
+  curator show --show-snapshots --repository REPOSITORY_NAME snapshots <<snapshot selection parameters>>
 
-     curator snapshot --most-recent 3 --prefix .marvel- --repository REPOSITORY_NAME
+## [[Snapshot]] indices
 
-Delete snapshots older than 365 days from REPOSITORY_NAME:
+Snapshot indices matching the selection parameters to the named repository:
 
-     curator snapshot --delete-older-than 365 --repository REPOSITORY_NAME
-
-## [[Show]] Indices or Snapshots matching prefix
-
-Display a list of all indices matching [[prefix]] (`logstash-` by default):
-
-	curator show --show-indices
-
-Display a list of all snapshots matching [[prefix]] (`logstash-` by default) in repository REPOSITORY_NAME:
-
-	curator show --show-snapshots --repository REPOSITORY_NAME
+  curator snapshot --repository REPOSITORY_NAME indices <<index selection paramters>>

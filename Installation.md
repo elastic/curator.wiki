@@ -1,7 +1,8 @@
 # Installation
 
 ## Summary
-There are a few ways to install curator.  This page covers a few of them.
+There are a few ways to install curator.  This page covers a few of them.  If
+you are trying to upgrade curator, please see [[Upgrading]].
 
 ## Installation: Recommended
 
@@ -28,10 +29,11 @@ Download and install [elasticsearch-py](https://github.com/elasticsearch/elastic
     wget https://github.com/elasticsearch/elasticsearch-py/archive/master.zip -O elasticsearch-py.zip
     pip install elasticsearch-py.zip
 
-Download and install [argparse](https://pypi.python.org/packages/source/a/argparse/argparse-1.2.1.tar.gz)
+Download and install
+[click](https://pypi.python.org/packages/source/c/click/click-3.3.tar.gz)
 
-    wget https://pypi.python.org/packages/source/a/argparse/argparse-1.2.1.tar.gz -O argparse-1.2.1.tar.gz
-    pip install argparse-1.2.1.tar.gz
+    wget https://pypi.python.org/packages/source/c/click/click-3.3.tar.gz -O click-3.3.tar.gz
+    pip install click-3.3.tar.gz
 
 Download and install [curator](https://github.com/elasticsearch/curator/archive/master.zip)
 

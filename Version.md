@@ -4,7 +4,7 @@
 Show the curator version release number.
 
 ## Flags
-* `-v` or `--version` Show the version number.
+* `--version` Show the version number.
 
 ## Example
 Show the curator version number:

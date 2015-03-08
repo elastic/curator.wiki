@@ -1,41 +1,36 @@
 # Alias
 
 ## Summary
-Add indices to or remove them from aliases, based on index age.  The alias **must** already be in existence.
+Add indices to or remove them from aliases.  The alias **must** already be in
+existence.
 
 ## Flags
 ```
 $ curator alias --help
-  -h, --help            show this help message and exit
-  --timestring TIMESTRING
-                        Python strftime string to match your index definition,
-                        e.g. 2014.07.15 would be %Y.%m.%d
-  --prefix PREFIX       Define a prefix. Index name = PREFIX + TIMESTRING +
-                        SUFFIX. Default: logstash-
-  --suffix SUFFIX       Define a suffix. Index name = PREFIX + TIMESTRING +
-                        SUFFIX. Default: Empty
-  --time-unit TIME_UNIT
-                        Unit of time to reckon by: [hours|days|weeks|months]
-                        Default: days
-  --exclude-pattern EXCLUDE_PATTERN
-                        Exclude indices matching provided pattern, e.g.
-                        2014.06.08
-  --alias ALIAS         Alias name
-  --alias-older-than ALIAS_OLDER_THAN
-                        Add indices older than n TIME_UNITs to alias
-  --unalias-older-than UNALIAS_OLDER_THAN
-                        Remove indices older than n TIME_UNITs from alias
+Usage: curator alias [OPTIONS] COMMAND [ARGS]...
+
+  Index Aliasing
+
+Options:
+  --name TEXT  Alias name
+  --remove     Remove from alias rather than add.  [default: False]
+  --help       Show this message and exit.
+
+Commands:
+  indices  Index selection.
+
 ```
 
 ## Examples
 
-Add indices older than 30 days to alias `last_month`:
+Add indices to `alias_name`:
 
-     curator alias --alias-older-than 30 --alias last_month
+     curator alias --name alias_name indices <<index selection parameters>>
 
-Remove indices older than 60 days from alias `last_month`:
+Remove indices from `alias_name`:
 
-     curator alias --unalias-older-than 60 --alias last_month
+     curator alias --name alias_name --remove indices <<index selection parameters>>
 
 ## Warning
-There are currently no safety checks to preserve an alias.  If you remove the last index from an alias, it will likely be deleted immediately.
+There are currently no safety checks to preserve an alias.  If you remove the
+last index from an alias, it will be deleted immediately.

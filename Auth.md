@@ -1,12 +1,14 @@
 # Authentication
 
 ## Summary
-Allow basic HTTP authentication (e.g. `user:pass`) to an Elasticsearch instance as part of the Curator flow.
+Allow basic HTTP authentication (e.g. `user:pass`) to an Elasticsearch instance
+as part of the Curator flow.
 
 ## Flags
-* `--auth` A username and password in the format of `username:password`.  Default value is `None`
+* `--auth` A username and password in the format of `username:password`.  
+Default value is `None`
 
 ## Example
-Delete Logstash indices older than 30 days in an Elasticsearch cluster protected by a username (`user`) and password (`pass`) at the specified `host` and `port`:
+Connect to an elasticsearch instance protected by basic HTTP authentication:
 
-    curator --host es-host --port 9443 --auth user:pass delete --older-than 30
+    curator --host es-host --port 9443 --auth user:pass <<command>> <<flags>>

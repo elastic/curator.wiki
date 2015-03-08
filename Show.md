@@ -1,40 +1,30 @@
 # Show indices and snapshots
 
 ## Summary
-This command allows you to see any indices (or snapshots) matching the specified [[prefix]].
+This command allows you to see any indices (or snapshots) matching
+[[index selection]] or [[snapshot selection]].
 
 ## Flags
 ```
-$ curator show --help
-usage: curator show [-h] [--prefix PREFIX] [--suffix SUFFIX]
-                    [--repository REPOSITORY]
-                    [--show-indices | --show-snapshots]
-                    [--snapshot-prefix SNAPSHOT_PREFIX]
-                    [--exclude-pattern EXCLUDE_PATTERN]
+$ curator show [OPTIONS] COMMAND [ARGS]...
 
-optional arguments:
-  -h, --help            show this help message and exit
-  --prefix PREFIX       Define a prefix. Index name = PREFIX + TIMESTRING +
-                        SUFFIX. Default: logstash-
-  --suffix SUFFIX       Define a suffix. Index name = PREFIX + TIMESTRING +
-                        SUFFIX. Default: None
-  --repository REPOSITORY
-                        Repository name (required for --show-repositories)
-  --show-indices        Show indices matching PREFIX
-  --show-snapshots      Show snapshots in REPOSITORY
-  --snapshot-prefix SNAPSHOT_PREFIX
-                        Override default name.
-  --exclude-pattern EXCLUDE_PATTERN
-                        Exclude indices matching provided pattern, e.g.
-                        2014.06.08
+  Show indices or snapshots
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  indices    Index selection.
+  snapshots  Snapshot selection.
 ```
 
 ## Examples
 
-Display a list of all indices matching [[prefix]] (`logstash-` by default):
+Display a list of indices matching the selection parameters:
 
-	curator show --show-indices
+	curator show --show-indices indices <<index selection parameters>>
 
-Display a list of all snapshots in REPOSITORY_NAME matching [[prefix]] (`logstash-` by default):
+Display a list of snapshots in the named repository matching the selection
+parameters:
 
-	curator show --show-snapshots --repository REPOSITORY_NAME
+	curator show --show-snapshots --repository REPOSITORY_NAME snapshots <<snapshot selection parameters>>

@@ -2,17 +2,22 @@
 
 ## Summary
 
-In some [[command]]s, you can specify a unit of time to help with index naming.  The current time units are `days` (the default), `hours`, `weeks` _(new in v1.2.0)_, and `months` _(new in v1.2.2)_.
+As a part of [[index selection]] or [[snapshot selection]] you can filter
+indices or snapshots [[older-than]] or [[newer-than]] a given point in time.
+The `--time-unit` flag is required when using `--older-than` or `--newer-than`
+to help determine _how many_ `days`, `hours`, `weeks`, and `months`.  The value
+you provide to `--older-than` or `--newer-than` will be multiplied by the
+`--time-unit`: 5 `days`, 3 `hours`, etc.  A [[timestring]] is also required in
+order for Curator to recognize the date pattern in your index or snapshot names.
 
 ## Flags
 
 * `--time-unit` The time interval between indices, e.g. `hours`, `days`, `weeks`, or `months`(default: `days`)
-* `--older-than` Perform the [[command]] on indices "older than" this number of time-units
 
-This flag **must** come after a [[command]].
+This flag is part of [[index selection]] and [[snapshot selection]].
 
 ## Example
 
-Delete hourly Logstash indices older than 48 hours:
+Show indices older than 5 days:
 
-    curator delete --time-unit hours --older-than 48
+    curator show indices --older-than 5 --time-unit days --timestring '%Y.%m.%d'

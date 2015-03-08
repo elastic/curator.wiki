@@ -1,27 +1,24 @@
 # Suffix
 
+## Incidence
+The `--suffix` flag appears in [[Index Selection]] and [[Snapshot Selection]].
+
 ## Summary
-In order to restrict behavior to only certain indices, curator expects the user to define how to match indices.  For example, if your Logstash indices follow the default pattern, they are created in the pattern of `logstash-YYYY.MM.dd`.  The prefix in this example is `logstash-`, or *everything up to the [[timestring]]* of `YYYY.MM.dd`.  Another commonly used prefix is `.marvel-`, used in conjunction with Elasticsearch Marvel indices.  
-
-Regular expressions are supported in suffixes since Curator v2.0.
-
-Suffixes allow additional flexibility, in that you can have indices like:
-
- - `prefix-YYYY.MM.dd-suffix`
- - `YYYY.MM.dd-suffix`
- - `YYYY.MM.dd` (where both prefix and suffix are empty).
-
-To curator, an index name fits the pattern [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
+Beginning with Curator v3, `--suffix` is interpreted as part of a regular
+expression pattern.  This means that if you specify `--suffix -prod`, it will
+match indices or snapshots named, _na-prod_, _local-prod_, _2015.03.05-prod_, or
+anything that ends with _-prod_.  The [[prefix]] [[command]] exhibits similar
+behavior, but with the pattern matching the beginning of the line instead.
 
 ## Flags
 
-* `--prefix` Prefix that indices must match.  Default: `logstash-`.
-* `--suffix` Suffix that indices must match.  Default: `''` (empty).
+* `--suffix` Suffix that indices or snapshots must match.
 
-This flag will appear in the `--help` output of related commands.  This flag **must** appear _after_ the [[command]].
+This flag **must** appear _after_ the [[sub-command]], either
+[[index selection]] or [[snapshot selection]].
 
 ## Example
 
-Delete indices older than 7 days with suffix `prod` and [[timestring]] `%Y.%m.%d` (the default):
+Show indices ending with _-prod_:
 
-    curator delete --older-than 7 --prefix '' --suffix 'prod'
+     curator show indices --suffix -prod

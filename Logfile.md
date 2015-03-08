@@ -10,6 +10,6 @@ The logfile flag allows curator log output to be sent to the specified file name
 These flags **must** come before any [[command]].
 
 ## Example
-Delete Logstash indices older than 30 days, and log output to `/tmp/curator.log`:
+Set log output to `/tmp/curator.log`:
 
-   curator --logfile /tmp/curator.log delete --older-than 30
+   curator --logfile /tmp/curator.log <<command>> <<flags>>

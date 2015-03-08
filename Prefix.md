@@ -1,23 +1,24 @@
 # Prefix
 
+## Incidence
+The `--prefix` flag appears in [[Index Selection]] and [[Snapshot Selection]].
+
 ## Summary
-In order to restrict behavior to only certain indices, curator expects the user to define how to match indices.  For example, if your Logstash indices follow the default pattern, they are created in the pattern of `logstash-YYYY.MM.dd`.  The prefix in this example is `logstash-`, or *everything up to the [[timestring]]* of `YYYY.MM.dd`.  Another commonly used prefix is `.marvel-`, used in conjunction with Elasticsearch Marvel indices.
-
-Regular expressions are supported in prefixes since Curator v2.0.
-
-A [[suffix]] can add more flexibility in index naming.  
-
-To curator, an index name fits the pattern [[prefix]] + [[timestring]] + [[suffix]], where prefix and suffix can be empty.
+Beginning with Curator v3, `--prefix` is interpreted as part of a regular
+expression pattern.  This means that if you specify `--prefix l`, it will match
+indices or snapshots named, _logstash_, _local_, _l-2015.03.05_, or anything
+that begins with the letter _l_.  The [[suffix]] [[command]] exhibits similar
+behavior, but with the pattern matching the end of the line instead.
 
 ## Flags
 
-* `--prefix` Prefix that indices must match.  Default: `logstash-`.
-* `--suffix` Suffix that indices must match.  Default: `''` (empty).
+* `--prefix` Prefix that indices or snapshots must match.
 
-This flag will appear in the `--help` output of related commands.  This flag **must** appear _after_ the [[command]].
+This flag **must** appear _after_ the [[sub-command]], either
+[[index selection]] or [[snapshot selection]].
 
 ## Example
 
-Delete indices older than 7 days with prefix `.marvel-`:
+Show indices beginning with the letter _l_:
 
-    curator delete --older-than 7 --prefix .marvel-
+     curator show indices --prefix l
