@@ -7,7 +7,7 @@ given number of [[time-unit]]s.  The indices must also have a [[timestring]].
 
 ## Flags
 
-* `--older-than` Include only indices older than _n_ [[time_unit]]s
+* `--older-than` Include only indices older than _n_ [[time-unit]]s
 * `--time-unit` Unit of time to reckon by.  Can be one of
 [hours|days|weeks|months]
 * `--timestring` [Python strftime](http://strftime.org) string to match your
