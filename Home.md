@@ -1,4 +1,4 @@
-# Curator Documentation
+# Curator Documentation for V3.0+
 Like a museum curator manages the exhibits and collections on display,
 Elasticsearch Curator helps you curate, or manage your Elasticsearch indices.
 
