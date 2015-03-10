@@ -39,6 +39,7 @@ Browse through the documentation here for more information.
 ## Usage
 * [[Installation]]
 * [[Examples]]
+* [[Exit-Codes]]
 * [[Logstash]]
 * [[FAQ]]
 
