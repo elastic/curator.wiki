@@ -1,5 +1,9 @@
 # Snapshot
 
+## Version
+
+`3.1.0-dev` shown.
+
 ## Summary
 This [[command]] allows you to capture snapshots of indices into a pre-existing
 repository.  To create a repository you can [use the API](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/modules-snapshots.html#_repositories),
@@ -20,17 +24,18 @@ Usage: curator snapshot [OPTIONS] COMMAND [ARGS]...
   Take snapshots of indices (Backup)
 
 Options:
-  --repository TEXT              Repository name.
-  --name TEXT                    Override default name.
-  --prefix TEXT                  Override default prefix.
-  --wait_for_completion BOOLEAN  Wait for snapshot to complete before
-                                 returning.  [default: True]
-  --ignore_unavailable           Ignore unavailable shards/indices.
-  --include_global_state         Store cluster global state with snapshot.
-  --partial                      Do not fail if primary shard is unavailable.
-  --request_timeout INTEGER      Allow this many seconds before the
-                                 transaction times out.  [default: 21600]
-  --help                         Show this message and exit.
+  --repository TEXT               Repository name.
+  --name TEXT                     Override default name.
+  --prefix TEXT                   Override default prefix.
+  --wait_for_completion BOOLEAN   Wait for snapshot to complete before
+                                  returning.  [default: True]
+  --ignore_unavailable            Ignore unavailable shards/indices.
+  --include_global_state BOOLEAN  Store cluster global state with snapshot.
+                                  [default: True]
+  --partial                       Do not fail if primary shard is unavailable.
+  --request_timeout INTEGER       Allow this many seconds before the
+                                  transaction times out.  [default: 21600]
+  --help                          Show this message and exit.
 
 Commands:
   indices  Index selection.
