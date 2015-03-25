@@ -1,4 +1,4 @@
-The [[logformat]] option will output logs in Logstash (JSON) format.
+The [logformat](http://www.elastic.co/guide/en/elasticsearch/client/curator/current/logformat.html) option will output logs in Logstash (JSON) format.
 
 Common practice is to run curator as a cron job, e.g.
 
