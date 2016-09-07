@@ -12,6 +12,6 @@ The Curator CLI documentation is at http://www.elastic.co/guide/en/elasticsearch
 
 ## API Documentation
 
-The Curator API documentation is at http://curator.readthedocs.org/
+The Curator API documentation is at http://curator.readthedocs.io/
 
 
